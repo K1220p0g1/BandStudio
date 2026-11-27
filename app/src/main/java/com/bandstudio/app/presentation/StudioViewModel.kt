@@ -23,7 +23,7 @@ class StudioViewModel(app:Application):AndroidViewModel(app){
  fun startRecording(){ val f=File(getApplication<Application>().cacheDir,"take_${System.currentTimeMillis()}.wav"); val ok=recorder.start(f); if(ok){recordingFile=f;_state.value=_state.value.copy(recording=true,message="Recording…")}else _state.value=_state.value.copy(message="Unable to initialize microphone") }
  fun stopRecording(){recorder.stop();recordingFile?.let{_state.value=_state.value.copy(source=it.absolutePath,recording=false,message="Recording saved")}}
  fun separate(){val path=_state.value.source?:return; viewModelScope.launch{ _state.value=_state.value.copy(busy=true,progress=0f,message="Processing audio")
-  try{useCase.progress(path).collect{p->_ _state.value=_state.value.copy(progress=p)};val stems=useCase.stems(path);_state.value=_state.value.copy(busy=false,stems=stems,message="Separation finished (demo stems)")}
+    try { useCase.progress(path).collect { value -> _state.value = _state.value.copy(progress = value) }; val stems = useCase.stems(path); _state.value = _state.value.copy(busy = false, stems = stems, message = "Separation finished (demo stems)")
   catch(e:Exception){_state.value=_state.value.copy(busy=false,message=e.message?:"Processing failed")}}
  }
  fun setStem(index:Int,transform:(Stem)->Stem){_state.value=_state.value.copy(stems=_state.value.stems.mapIndexed{ i,s->if(i==index)transform(s)else s })}

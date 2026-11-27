@@ -52,4 +52,21 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  Row(Modifier.fillMaxWidth().padding(vertical=10.dp),horizontalArrangement=Arrangement.SpaceEvenly){Button(onClick=vm::togglePlay){Text(if(state.playing)"Pause" else "Play")};OutlinedButton(onClick={}){Text("Master")}}
  }
 }
-@Composable private fun Waveform(){Canvas(Modifier.fillMaxWidth().height(68.dp)){val n=64;val gap=size.width/(n*1.5f);for(i in 0 until n){val h=(0.15f+((i*37%83)/100f))*size.height;drawLine(MaterialTheme.colorScheme.primary, androidx.compose.ui.geometry.Offset(i*gap+gap/2,size.height/2-h/2), androidx.compose.ui.geometry.Offset(i*gap+gap/2,size.height/2+h/2),strokeWidth=gap*.55f,cap=StrokeCap.Round)}}}
+@Composable
+private fun Waveform() {
+    val waveColor = MaterialTheme.colorScheme.primary
+    Canvas(Modifier.fillMaxWidth().height(68.dp)) {
+        val n = 64
+        val gap = size.width / (n * 1.5f)
+        for (i in 0 until n) {
+            val h = (0.15f + ((i * 37 % 83) / 100f)) * size.height
+            drawLine(
+                waveColor,
+                androidx.compose.ui.geometry.Offset(i * gap + gap / 2, size.height / 2 - h / 2),
+                androidx.compose.ui.geometry.Offset(i * gap + gap / 2, size.height / 2 + h / 2),
+                strokeWidth = gap * 0.55f,
+                cap = StrokeCap.Round
+            )
+        }
+    }
+}
